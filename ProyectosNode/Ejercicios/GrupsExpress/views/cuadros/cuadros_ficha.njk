@@ -1,0 +1,21 @@
+{% extends "base.njk" %}
+
+{% block titulo %}Detalle del Cuadro{% endblock %}
+
+{% block contenido %}
+    <h1>{{ cuadro.titulo }}</h1>
+    <div class="card" style="max-width: 600px;">
+        <div class="card-body">
+            <p class="card-text"><strong>Pintor:</strong> {{ cuadro.pintor.nombre }}</p>
+            <p class="card-text"><strong>Año de Creación:</strong> {{ cuadro.anyoCreacion }}</p>
+            <p class="card-text"><strong>Técnica:</strong> {{ cuadro.tecnica }}</p>
+            
+            <a href="/cuadros/editar/{{ cuadro._id }}" class="btn btn-warning">Editar</a>
+            <form action="/cuadros/{{ cuadro._id }}" method="POST" style="display:inline;">
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit" class="btn btn-danger">Eliminar</button>
+            </form>
+            <a href="/cuadros" class="btn btn-secondary">Volver al listado</a>
+        </div>
+    </div>
+{% endblock %}

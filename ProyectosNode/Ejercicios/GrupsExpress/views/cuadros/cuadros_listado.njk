@@ -1,0 +1,43 @@
+{% extends "base.njk" %}
+
+{% block titulo %}Listado de Cuadros{% endblock %}
+
+{% block contenido %}
+    <h1>Listado de Cuadros</h1>
+    <a href="/cuadros/nuevo" class="btn btn-success mb-3">Nuevo Cuadro</a>
+
+    <table class="table table-striped table-hover w-100">
+        <thead>
+            <tr>
+                <th style="width: 40%;">Título</th>
+                <th style="width: 25%;">Pintor</th>
+                <th style="width: 15%;">Año</th>
+                <th style="width: 20%;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cuadro in cuadros %}
+                <tr>
+                    <td>
+                        <a href="/cuadros/{{ cuadro._id }}" class="fw-bold text-decoration-none">
+                            {{ cuadro.titulo }}
+                        </a>
+                    </td>
+                    <td>{{ cuadro.pintor.nombre }}</td>
+                    <td>{{ cuadro.anyoCreacion }}</td>
+                    <td>
+                        <a href="/cuadros/editar/{{ cuadro._id }}" class="btn btn-warning btn-sm">Editar</a>
+                        <form action="/cuadros/{{ cuadro._id }}" method="POST" style="display:inline;">
+                            <input type="hidden" name="_method" value="delete">
+                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">No hay cuadros registrados.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

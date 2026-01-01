@@ -1,0 +1,59 @@
+{% extends "base.njk" %}
+
+{% block titulo %}Libros | Edición{% endblock %}
+
+{% block contenido %}
+
+<h1>Edición de libro</h1>
+
+<form action="/libros/{{ libro._id }}" method="post" enctype="multipart/form-data">
+    <!-- Indicamos que en realidad es un PUT -->
+    <input type="hidden" name="_method" value="put">
+
+    <div class="form-group mb-2">
+        <label>Título:
+            <input type="text" class="form-control" name="titulo" placeholder="Título del libro..." value="{{ libro.titulo }}" required>
+        </label>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Editorial:
+            <input type="text" class="form-control" name="editorial" placeholder="Editorial..." value="{{ libro.editorial }}" required>
+        </label>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Precio:
+            <input type="number" class="form-control" name="precio" placeholder="Precio..." step="0.01" value="{{ libro.precio }}" required>
+        </label>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Autor:</label>
+        <select class="form-control" name="autor" required>
+            {% for a in autores %}
+                <option value="{{ a._id }}" {% if libro.autor and libro.autor._id == a._id %}selected{% endif %}>
+                    {{ a.nombre }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Portada actual:</label><br>
+        {% if libro.portada %}
+            <img src="/uploads/{{ libro.portada }}" alt="Portada" style="max-width: 150px; margin-bottom: 10px;">
+        {% else %}
+            No hay portada
+        {% endif %}
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Subir nueva portada:</label>
+        <input type="file" class="form-control" name="portada">
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Actualizar</button>
+</form>
+
+{% endblock %}

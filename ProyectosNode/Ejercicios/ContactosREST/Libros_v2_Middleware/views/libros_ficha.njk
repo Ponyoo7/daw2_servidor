@@ -1,0 +1,32 @@
+{% extends "base.njk" %}
+
+{% block titulo %}Libros | Ficha{% endblock %}
+
+{% block contenido %}
+<h1>Ficha de libro</h1>
+
+<div class="card mb-3">
+  {% if libro.portada %}
+    <img src="/uploads/{{ libro.portada }}" class="card-img-top" alt="Portada" style="max-width: 200px; margin: 10px auto; display: block;">
+  {% endif %}
+  <div class="card-body">
+    <h5 class="card-title">{{ libro.titulo }}</h5>
+
+    <p class="card-text"><strong>Editorial:</strong> {{ libro.editorial }}</p>
+
+    <p class="card-text"><strong>Precio:</strong> {{ libro.precio }}</p>
+
+    <p class="card-text"><strong>Autor:</strong>
+      {% if libro.autor %}
+        {{ libro.autor.nombre }}
+      {% else %}
+        No definido
+      {% endif %}
+    </p>
+
+    <a href="/libros" class="btn btn-primary">Volver al listado</a>
+  </div>
+</div>
+{% endblock %}
+
+

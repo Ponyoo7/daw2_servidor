@@ -1,0 +1,32 @@
+{% extends "base.njk" %}
+
+{% block titulo %}Libros | Listado{% endblock %}
+
+{% block contenido %}
+<h1>Listado de libros</h1>
+
+<ul class="list-group">
+  {% for libro in libros %}
+    <li class="list-group-item {% if loop.index0 % 2 == 0 %}list-group-item-light{% else %}list-group-item-secondary{% endif %}">
+      <div class="d-flex justify-content-between align-items-center">
+
+        <span>{{ libro.titulo }}</span>
+
+        <div>
+            <a href="/libros/{{ libro._id }}" class="btn btn-success btn-sm">Ver ficha</a>
+            <a href="/libros/editar/{{ libro._id }}" class="btn btn-warning btn-sm">Editar</a>
+            
+            <!-- Formulario de borrado usando method-override -->
+            <form action="/libros/{{ libro._id }}" method="post" style="display:inline;">
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit" class="btn btn-danger btn-sm">Borrar</button>
+            </form>
+        </div>
+
+      </div>
+    </li>
+  {% else %}
+    <li class="list-group-item">No hay libros que mostrar.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
