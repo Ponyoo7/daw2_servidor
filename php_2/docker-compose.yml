@@ -1,0 +1,40 @@
+version: "3.7"
+
+services:
+  # Servidor Web (Nginx)
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+
+  # PHP y Composer
+  app:
+    build:
+      context: ./php
+    volumes:
+      - ./src:/var/www/html
+    environment:
+      - DB_HOST=db
+
+  # Base de Datos (MySQL)
+  db:
+    image: mariadb:10.11
+    platform: linux/amd64
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: administrador
+      MYSQL_USER: alumno
+      MYSQL_PASSWORD: alumno
+      MYSQL_DATABASE: test
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
